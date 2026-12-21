@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dungeon Delver</title>
+<meta name="description" content="Dungeon Delver: tile-based dungeon adventures in the browser, with a built-in editor. Includes a Baldur's Gate 3 Act 1 demake (a port of Mol).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-mode="title">
+  <header id="bar"><span id="bar-title">DUNGEON DELVER</span><span id="bar-right"></span></header>
+  <main id="stage" tabindex="-1"></main>
+  <nav id="pad" aria-label="touch controls">
+    <div class="dir">
+      <button data-key="up" aria-label="up">▲</button>
+      <button data-key="left" aria-label="left">◀</button>
+      <button data-key="down" aria-label="down">▼</button>
+      <button data-key="right" aria-label="right">▶</button>
+    </div>
+    <div class="act">
+      <button data-key="back">Esc</button>
+      <button data-key="ok">OK</button>
+    </div>
+  </nav>
+</div>
+<script src="js/rules.js"></script>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/castle.js"></script>
+<script src="js/adventures.js"></script>
+<script src="js/project.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/game.js"></script>
+<script>Mol.start();</script>
+</body>
+</html>

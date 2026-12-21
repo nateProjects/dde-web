@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level Editor — Dungeon Delver</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body class="ed">
+<header id="tb">
+  <a class="back" href="index.html" title="Back to the game">◂ Dungeon Delver</a>
+  <strong class="brand">Level Editor</strong>
+  <label class="advpick">Adventure <select id="adv-sel" title="Which adventure you are editing"></select></label>
+  <button id="b-new" title="Start a new adventure from a blank slate or from an existing one">New…</button>
+  <span class="sep"></span>
+  <button id="b-open" title="Open a dde_project.json (maps) or a mol-logic .json (story logic)">Open…</button>
+  <button id="b-save" title="Download dde_project.json, the maps in the original DDE format (Ctrl/Cmd+S)">Save maps</button>
+  <button id="b-savelogic" title="Download mol_logic.json, the story logic">Save logic</button>
+  <button id="b-export" title="Download the whole adventure (maps + logic) as one shareable file; Open… imports it again">Export</button>
+  <button id="b-browser" title="Store maps + logic in this browser so the game can use them">Save to browser</button>
+  <button id="b-play" class="primary" title="Save to browser and play this screen in the game">Play ▸</button>
+  <span class="sep"></span>
+  <button id="b-undo" title="Ctrl/Cmd+Z">Undo</button>
+  <button id="b-redo" title="Ctrl/Cmd+Shift+Z">Redo</button>
+  <span class="sep"></span>
+  <button id="b-orig" title="Replace the editor contents with this adventure's original maps and logic">Load original</button>
+  <button id="b-tut" title="Add the tutorial Workshop screens and scripts to this project, to take apart">Add tutorial</button>
+  <button id="b-discard" title="Forget your saved copy; the game goes back to the original (for your own adventures: delete it)">Discard saved</button>
+  <span id="status"></span>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<div id="layout">
+  <aside id="screens">
+    <h3>Screens</h3>
+    <ul id="screen-list"></ul>
+    <div class="row">
+      <button id="s-new">New</button><button id="s-dup">Duplicate</button><button id="s-del">Delete</button>
+    </div>
+    <p class="note" id="proj-name"></p>
+  </aside>
+  <main id="work">
+    <div class="tools" id="tools"></div>
+    <div class="canvaswrap"><canvas id="cv"></canvas></div>
+    <div id="hover" class="note">&nbsp;</div>
+    <div class="opts">
+      <label>Theme <select id="theme"></select></label>
+      <label><input type="checkbox" id="o-walk"> show walkable cells</label>
+      <label><input type="checkbox" id="o-things" checked> show interactables</label>
+      <label><input type="checkbox" id="o-grid" checked> grid</label>
+    </div>
+    <div class="tabs"><button id="tab-b-tiles" class="on">Tiles</button><button id="tab-b-logic">Logic</button></div>
+    <section id="tab-tiles">
+      <p class="note">Click a tile to choose a brush · right-click or Alt+click the map to pick a tile</p>
+      <div id="palette"></div>
+      <label class="brush">Brush <input id="brush" maxlength="2" size="3"> <span class="note" id="brush-note"></span></label>
+    </section>
+    <section id="tab-logic" hidden>
+      <div class="lgbar">
+        <select id="lg-target"></select>
+        <button id="lg-newr" title="New reusable routine">+ Routine</button>
+        <button id="lg-newe" title="New encounter">+ Encounter</button>
+        <button id="lg-news" title="New cutscene">+ Scene</button>
+        <button id="lg-del">Delete</button>
+        <button id="lg-flags">Flags &amp; art</button>
+      </div>
+      <div id="lg-body"></div>
+    </section>
+  </main>
+  <aside id="props"></aside>
+</div>
+<script src="js/rules.js"></script>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/castle.js"></script>
+<script src="js/adventures.js"></script>
+<script src="js/project.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/logic-editor.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>
