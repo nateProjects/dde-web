@@ -7,6 +7,10 @@ It is a web port of AJ Bowen's [Dungeon Delver Engine](https://github.com/ajbowe
 Z80/8085 engine behind his [Mol](https://github.com/ajbowen249/mol) for the TRS-80 Model 100 and ZX Spectrum. The maps use the
 engine's own `dde_project.json` format, so the editor round-trips with the original tools.
 
+## Play online
+
+https://nateprojects.github.io/dde-web/
+
 ## Run it
 
 Open `index.html` in a browser. Or serve the folder:
@@ -128,5 +132,5 @@ confirmation.
   HP is not tracked while exploring, so falls and cuts are flavour; disadvantage, the ambush start, the ice fiend's regeneration
   and the blood man's fear aura are not modelled; skill proficiencies are ignored. If you redistribute this project, keep that
   credit and licence.
-- Because of the CC BY-NC adventure, the project as a whole should not be used commercially.
-- This repository has no licence of its own yet; add one before publishing if you want others to reuse the code.
+- **This project's own code is MIT licensed** (see `LICENSE`). That does not extend to the third-party material above: the Baldur's Gate
+  demo's data (AJ Bowen's, no upstream licence) and The Castle of Madness (CC BY-NC 4.0, so no commercial use of that adventure).
